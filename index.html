@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0b">
+  <title>LAST BELL — A Dusty School Horror</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="game" aria-label="First-person horror game. Find three missing student files and escape the school."></canvas>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="hud" id="hud" hidden>
+      <div class="brand"><span class="brand-mark">✳</span><span>ST. AGNES / <b>AFTER HOURS</b></span></div>
+      <div class="objective"><span class="eyebrow">TONIGHT'S TASK</span><span id="objectiveText">Find the missing student files</span></div>
+      <div class="file-counter"><span class="file-icons" id="fileIcons">□ □ □</span><span>RECORDS</span></div>
+      <div class="status"><span class="status-dot"></span><span id="statusText">THE BUILDING IS QUIET</span></div>
+    </header>
+    <div class="center-prompt" id="centerPrompt" hidden></div>
+    <div class="noise-flash" id="noiseFlash"></div>
+    <div class="mobile-controls" id="mobileControls" hidden>
+      <div class="stick" id="stick"><div class="stick-knob" id="stickKnob"></div></div>
+      <button class="sprint" id="sprintButton" aria-label="Sprint">RUN</button>
+      <button class="hide-button" id="hideButton" aria-label="Hide">HIDE</button>
+    </div>
+    <div class="screen" id="titleScreen">
+      <div class="title-card">
+        <div class="title-kicker"><span class="red-line"></span> A FIRST-PERSON NIGHTMARE <span class="red-line"></span></div>
+        <h1>LAST<br><i>BELL</i></h1>
+        <p class="title-sub">ST. AGNES SCHOOL · 11:47 PM</p>
+        <div class="title-rule"></div>
+        <p class="story">The storm knocked out the lights. Somewhere in the old school, three student files were left behind.<br><span>Something else stayed after class.</span></p>
+        <button class="primary-button" id="startButton">ENTER THE SCHOOL <span>↗</span></button>
+        <div class="controls-hint"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>MOUSE</kbd> LOOK</span><span><kbd>SHIFT</kbd> RUN</span><span><kbd>E</kbd> HIDE</span></div>
+        <div class="mobile-hint">Touch controls available on mobile</div>
+      </div>
+      <div class="title-footer"><span>AN INTERACTIVE HORROR SHORT</span><span>NO ONE IS SUPPOSED TO BE HERE</span></div>
+    </div>
+    <div class="screen end-screen" id="endScreen" hidden>
+      <div class="title-card end-card">
+        <div class="title-kicker" id="endKicker"><span class="red-line"></span> THE LAST BELL <span class="red-line"></span></div>
+        <h2 id="endTitle">YOU MADE IT OUT</h2>
+        <p class="story" id="endMessage">The morning light feels impossibly far away.</p>
+        <button class="primary-button" id="restartButton">PLAY AGAIN <span>↻</span></button>
+      </div>
+    </div>
+    <div class="pause-screen" id="pauseScreen" hidden><span>PAUSED</span><small>CLICK OR PRESS ESC TO RETURN</small></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
